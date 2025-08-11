@@ -1,21 +1,11 @@
+version: "3.8"
 services:
- app:
-  build: .
-  container_name: demo-app-container
-  ports:
-    - '3000:8080'
-  environment:
-    SPRING_DATASOURCE_URL: jdbc:postgresql://databases:5432/demo
-    SPRING_DATASOURCE_USERNAME: demo
-    SPRING_DATASOURCE_PASSWORD: demo
-
- databases:
-  image: postgres:latest
-  container_name: database-container
-  ports:
-    - '5433:5432'
-  environment:
-    POSTGRES_DB: demo
-    POSTGRES_USER: demo
-    POSTGRES_PASSWORD: demo
-  restart: always
+  app:
+    build: .
+    container_name: demo-app-container
+    ports:
+      - '3000:8080'
+    environment:
+      POSTGRES_URL: ${POSTGRES_URL}
+      POSTGRES_USERNAME: ${POSTGRES_USERNAME}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
